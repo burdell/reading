@@ -1,3 +1,57 @@
+- title: I Who Have Never Known Men
+  author: Jacqueline Harpman
+  isbn: 9781945492600
+  rating: 3
+  readings:
+    - date: 2026/04/04
+- title: "Powers of Reading: From Plato to Audiobooks"
+  author: Peter Szendy
+  isbn: 1942130961
+  rating: 4
+  readings:
+    - date: 2026/03/27
+- title: "Hamnet: A Novel of the Plague"
+  author: "Maggie O'Farrell"
+  isbn: 9780525657606
+  rating: 3
+  readings:
+    - date: 2026/03/20
+- title: Project Hail Mary
+  author: Andy Weir
+  isbn: 9780593135211
+  rating: 4
+  readings:
+    - date: 2026/03/14
+- title: "Blank Space: A Cultural History of the Twenty-First Century"
+  author: "W. David Marx"
+  isbn: 9780593833995
+  rating: 2
+  readings:
+    - date: 2026/03/10
+- title: Snow Falling on Cedars
+  author: David Guterson
+  isbn: 9780679764021
+  rating: 3
+  readings:
+    - date: 2026/03/07
+- title: The Technological Society
+  author: Jacques Ellul
+  isbn: 9780394703909
+  rating: 5
+  readings:
+    - date: 2026/03/01
+- title: The Philosophy of Translation
+  author: Damion Searls
+  isbn: 9780300247374
+  rating: 4
+  readings:
+    - date: 2026/02/23
+- title: Lion Hearts
+  author: Dan Jones
+  isbn: 9780593653807
+  rating: 3
+  readings:
+    - date: 2026/02/21
 - title: "Everything Must Go: The Stories We Tell About the End of the World"
   author: Dorian Lynskey
   isbn: 9780593317099
@@ -2510,6 +2564,7 @@
   rating: 5
   readings:
     - date: 2019/04/28
+    - date: 2026/03/28
 - title: An American Marriage
   author: Tayari Jones
   isbn: 9781616201340
