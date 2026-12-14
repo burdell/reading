@@ -1,5 +1,5 @@
 import pluginWebc from "@11ty/eleventy-plugin-webc";
-import yaml from "js-yaml";
+import * as yaml from "js-yaml";
 import { DateTime } from "luxon";
 import inflection from "inflection";
 

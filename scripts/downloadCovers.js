@@ -1,7 +1,7 @@
 import fs from "fs/promises";
 import path from "path";
 import { fileURLToPath } from "url";
-import yaml from "js-yaml";
+import * as yaml from "js-yaml";
 
 const CACHE_DIR = ".cache/covers";
 
@@ -25,7 +25,7 @@ export async function downloadCovers() {
   console.log(`Fetching covers for ${uniqueIsbns.length} books...`);
 
   const results = await Promise.allSettled(
-    uniqueIsbns.map((isbn) => downloadCover(isbn))
+    uniqueIsbns.map((isbn) => downloadCover(isbn)),
   );
 
   const successful = results.filter((r) => r.status === "fulfilled").length;
@@ -56,7 +56,7 @@ async function downloadCover(isbn) {
           console.log(`✗ Blank image detected for: ${isbn}`);
           return null;
         }
-        
+
         await fs.writeFile(coverPath, Buffer.from(buffer));
         console.log(`✓ ${isbn}`);
         return coverPath;
