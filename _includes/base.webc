@@ -20,7 +20,7 @@
     --sidebar-width: 130px;
     --book-page-heading-height: 50px;
     --background-color: hsl(36, 22%, 95%);
-    --accent-color: hsl(360, 54%, 29%);
+    --accent-color: hsl(222, 71%, 36%);
     --text-color: hsl(240, 7%, 29%);
     --border-color: #ccc;
     --light-text-color:  hsl(240, 4%, 20%);

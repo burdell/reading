@@ -1,3 +1,249 @@
+- title: "Bowdrie's Law"
+  author: "Louis L'Amour"
+  isbn: 9780553245509
+  rating: 3
+  readings:
+    - date: 2026/12/13
+- title: The Foundation Pit
+  author: Andrey Platonov
+  isbn: 9781590173053
+  rating: 3
+  readings:
+    - date: 2026/12/02
+- title: Too Loud a Solitude
+  author: Bohumil Hrabal
+  isbn: 9780156904582
+  rating: 5
+  readings:
+    - date: 2026/11/27
+- title: The Summer Game
+  author: Roger Angell
+  isbn: 9780803259515
+  rating: 5
+  readings:
+    - date: 2026/11/25
+- title: The Stranger
+  author: Albert Camus
+  isbn: 9780679720201
+  rating: 3
+  readings:
+    - date: 2026/11/25
+- title: A Hero of Our Time
+  author: Mikhail Lermontov
+  isbn: 9780140447958
+  rating: 4
+  readings:
+    - date: 2026/11/16
+- title: Jakob von Gunten
+  author: Robert Walser
+  isbn: 9780940322219
+  rating: 4
+  readings:
+    - date: 2026/11/13
+- title: "Good Bones: Glorious Relics from the Age of Reading"
+  author: Brooke Allen
+  isbn: 9781966218128
+  rating: 3
+  readings:
+    - date: 2026/11/10
+- title: Death Comes for the Archbishop
+  author: Willa Cather
+  isbn: 9780679728894
+  rating: 5
+  readings:
+    - date: 2026/11/07
+- title: The Man from Skibbereen
+  author: "Louis L'Amour"
+  isbn: 0553249061
+  rating: 3
+  readings:
+    - date: 2026/11/05
+- title: Whistler
+  author: Ann Patchett
+  isbn: 9780063511637
+  rating: 3
+  readings:
+    - date: 2026/10/31
+- title: No Way Home
+  author: T.C. Boyle
+  isbn: 9781324097532
+  rating: 1
+  readings:
+    - date: 2026/10/24
+- title: Transcription
+  author: Ben Lerner
+  isbn: 9780374618599
+  rating: 3
+  readings:
+    - date: 2026/10/19
+- title: Elegy in Blue
+  author: Mark Helprin
+  isbn: 9781419786082
+  rating: 3
+  readings:
+    - date: 2026/10/18
+- title: "The Story of Your Life: How Social Media Shapes the Way We Experience Everything"
+  author: "Kathryn Jezer-Morton"
+  isbn: 9780593834114
+  rating: 2
+  readings:
+    - date: 2026/10/14
+- title: Exit Party
+  author: "Emily St. John Mandel"
+  isbn: 9781035081288
+  rating: 5
+  readings:
+    - date: 2026/10/05
+- title: "Candide: Or Optimism"
+  author: Voltaire
+  isbn: 9780140440041
+  rating: 3
+  readings:
+    - date: 2026/10/02
+- title: "American Revolutions: A Continental History, 1750-1804"
+  author: Alan Taylor
+  isbn: 9780393354768
+  rating: 3
+  readings:
+    - date: 2026/09/29
+- title: "Ghost Town: A Novel"
+  author: Tom Perrotta
+  isbn: 9781668080634
+  rating: 3
+  readings:
+    - date: 2026/09/20
+- title: "Tess of the d'Urbervilles"
+  author: Thomas Hardy
+  isbn: 9781462796694
+  rating: 4
+  readings:
+    - date: 2026/09/19
+- title: "Ducks, Newburyport"
+  author: Lucy Ellmann
+  isbn: 9781771963077
+  rating: 4
+  readings:
+    - date: 2026/08/29
+- title: "Light on Darkness: The Untold Story of the Liturgy"
+  author: Cosima Clara Gillhammer
+  isbn: 9781836390435
+  rating: 4
+  readings:
+    - date: 2026/08/21
+- title: "Lost in Thought: The Hidden Pleasures of an Intellectual Life"
+  author: Zena Hitz
+  isbn: 9780691229195
+  rating: 3
+  readings:
+    - date: 2026/07/25
+- title: "A Wooded Shore: And Other Stories"
+  author: Thomas McGuane
+  isbn: 9780385350235
+  rating: 2
+  readings:
+    - date: 2026/07/25
+- title: The Iliad
+  author: Homer
+  isbn: 9780140275360
+  rating: 4
+  readings:
+    - date: 2026/07/21
+- title: "Mastering the Art of Soviet Cooking: A Memoir of Food and Longing"
+  author: Anya von Bremzen
+  isbn: 9780307886835
+  rating: 4
+  readings:
+    - date: 2026/07/13
+- title: "Power and Liberty: Constitutionalism in the American Revolution"
+  author: "Gordon S. Wood"
+  isbn: 9780197546918
+  rating: 4
+  readings:
+    - date: 2026/06/30
+- title: Kilkenny
+  author: "Louis L'Amour"
+  isbn: 9780553247589
+  rating: 3
+  readings:
+    - date: 2026/06/22
+- title: Last of the Breed
+  author: "Louis L'Amour"
+  isbn: 9780553280425
+  rating: 3
+  readings:
+    - date: 2026/06/02
+- title: Theo of Golden
+  author: Allen Levi
+  isbn: 9798988702900
+  rating: 4
+  readings:
+    - date: 2026/06/19
+- title: "The Score: How to Stop Playing Somebody Else's Game"
+  author: "C. Thi Nguyen"
+  isbn: 9780593655658
+  rating: 4
+  readings:
+    - date: 2026/06/14
+- title: The Elements
+  author: John Boyne
+  isbn: 9781250410368
+  rating: 2
+  readings:
+    - date: 2026/06/08
+- title: Don Quixote
+  author: Miguel de Cervantes
+  isbn: 9780142437230
+  rating: 4
+  readings:
+    - date: 2026/05/25
+- title: How Retrosheet Saved Baseball History
+  author: Jay Wigley
+  isbn: 9798295773488
+  rating: 5
+  readings:
+    - date: 2026/05/23
+- title: "Man's Search for Meaning"
+  author: "Viktor E. Frankl"
+  isbn: 9780807014271
+  rating: 5
+  readings:
+    - date: 2026/05/22
+- title: Raising Hare
+  author: Chloe Dalton
+  isbn: 9781805302711
+  rating: 3
+  readings:
+    - date: 2026/05/09
+- title: The Award
+  author: Matthew Pearl
+  isbn: 9780063445291
+  rating: 4
+  readings:
+    - date: 2026/05/04
+- title: "Giving the Devil His Due: Demonic Authority in the Fiction of Flannery O'Connor and Fyodor Dostoevsky"
+  author: Jessica Hooten Wilson
+  isbn: 9781498291378
+  rating: 4
+  readings:
+    - date: 2026/05/04
+- title: "The Gales of November: The Untold Story of the Edmund Fitzgerald"
+  author: "John U. Bacon"
+  isbn: 9781324094647
+  rating: 4
+  readings:
+    - date: 2026/05/02
+- title: The Violent Bear It Away
+  author: "Flannery O'Connor"
+  isbn: 9780374530877
+  rating: 4
+  readings:
+    - date: 2026/04/22
+- title: "The Perfect Tuba: Forging Fulfillment from the Bass Horn, Band, and Hard Work"
+  author: Sam Quinones
+  isbn: 9781639735488
+  rating: 4
+  readings:
+    - date: 2026/04/13
 - title: I Who Have Never Known Men
   author: Jacqueline Harpman
   isbn: 9781945492600
@@ -328,6 +574,7 @@
   rating: 3
   readings:
     - date: 2025/05/26
+    - date: 2026/12/08
 - title: "Feel Free: Essays"
   author: Zadie Smith
   isbn: "0698178882"
@@ -613,6 +860,7 @@
   rating: 4
   readings:
     - date: 2024/08/29
+    - date: 2026/11/21
 - title: "Winter: Notes From Montana"
   author: Rick Bass
   isbn: 9780395517413
@@ -847,6 +1095,7 @@
     - date: 2016/02/17
     - date: 2017/12/12
     - date: 2024/02/17
+    - date: 2026/12/06
 - title: The Waters
   author: Bonnie Jo Campbell
   isbn: 9780393248432
@@ -2079,6 +2328,7 @@
   rating: 4
   readings:
     - date: 2020/11/18
+    - date: 2026/09/13
 - title: Notes of a Native Son
   author: James Baldwin
   isbn: 9780807006238
@@ -2323,6 +2573,7 @@
   rating: 4
   readings:
     - date: 2020/02/23
+    - date: 2026/08/22
 - title: Gods of Jade and Shadow
   author: Silvia Moreno-Garcia
   isbn: 9780525620754
@@ -2449,6 +2700,7 @@
   rating: 4
   readings:
     - date: 2019/09/28
+    - date: 2026/06/03
 - title: Amends
   author: Eve Tushnet
   isbn: 9781514603062
@@ -2815,6 +3067,7 @@
   rating: 4
   readings:
     - date: 2018/07/26
+    - date: 2026/12/03
 - title: Hunger
   author: Knut Hamsun
   isbn: 9780374531102
@@ -3015,6 +3268,7 @@
   rating: 5
   readings:
     - date: 2017/11/01
+    - date: 2026/09/27
 - title: In Cold Blood
   author: Truman Capote
   isbn: 9780679745587
