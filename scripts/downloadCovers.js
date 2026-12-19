@@ -58,7 +58,7 @@ async function downloadCover(isbn) {
         }
 
         await fs.writeFile(coverPath, Buffer.from(buffer));
-        console.log(`✓ ${isbn}`);
+        console.log(`✓ Downloaded cover for ${isbn}`);
         return coverPath;
       } else {
         console.log(`✗ No cover found for: ${isbn}`);

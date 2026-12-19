@@ -1,0 +1,9 @@
+---
+layout: "reading-shell.webc"
+useLatestYear: true
+---
+
+<book-list 
+  :@books="collections.readingData.bucketedByYear[collections.readingData.latestYear]"
+  :@heading="collections.readingData.latestYear">
+</book-list>

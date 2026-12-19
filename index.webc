@@ -1,9 +1,30 @@
 ---
 layout: "base.webc"
-useLatestYear: true
 ---
 
-<book-list 
-  :@books="collections.readingData.bucketedByYear[collections.readingData.latestYear]"
-  :@heading="collections.readingData.latestYear">
-</book-list>
+<style>
+  .title {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    font-family: var(--sans-serif);
+  }
+
+  .landing {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    text-align: center;
+  }
+
+  .menu-link {
+    text-decoration: underline;
+    color: var(--accent-color);
+  }
+</style>
+
+<div class="landing">
+  <div>
+    <h1 class="title">What Did Nathan Read?</h1>
+    <a class="menu-link" href="/reading-log">Reading log</a>
+  </div>
+</div>
