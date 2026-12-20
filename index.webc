@@ -5,7 +5,7 @@ layout: "base.webc"
 <style>
   .title {
     font-size: 2rem;
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
     font-family: var(--sans-serif);
   }
 
@@ -20,11 +20,18 @@ layout: "base.webc"
     text-decoration: underline;
     color: var(--accent-color);
   }
+
+  .navigation a {
+    display: block;
+    margin-bottom: 0.5rem;
+  }
 </style>
 
 <div class="landing">
   <div>
     <h1 class="title">What Did Nathan Read?</h1>
-    <a class="menu-link" href="/reading-log">Reading log</a>
+    <div class="navigation">
+      <a class="menu-link" href="/reading-log">Reading log</a>
+    </div>
   </div>
 </div>

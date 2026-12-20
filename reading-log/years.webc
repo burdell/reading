@@ -13,4 +13,4 @@
 } 
 ---
 
-<book-list :@books="collections.readingData.bucketedByYear[year]" :@heading="year"></book-list>
+<book-list :@books="collections.readBooks.bucketedByYear[year]" :@heading="year"></book-list>

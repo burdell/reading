@@ -22,14 +22,15 @@ export default function (eleventyConfig) {
   });
 
   eleventyConfig.addCollection("sortedYears", (collectionApi) => {
-    const { sortedYears } = getReadingData(collectionApi);
+    const { readBooks } = getReadingData(collectionApi);
+    const { sortedYears } = readBooks;
 
     return sortedYears;
   });
 
-  eleventyConfig.addCollection("readingData", (collectionApi) => {
-    const { allBooks, bucketedByYear, latestYear } =
-      getReadingData(collectionApi);
+  eleventyConfig.addCollection("readBooks", (collectionApi) => {
+    const { readBooks } = getReadingData(collectionApi);
+    const { allBooks, bucketedByYear, latestYear } = readBooks;
 
     return { allBooks, bucketedByYear, latestYear };
   });

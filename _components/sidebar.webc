@@ -1,0 +1,7 @@
+<input type="checkbox" id="sidebarToggle" class="sidebar-toggle-checkbox">
+<aside class="sidebar">
+  <nav class="sidebar-content">
+    <slot></slot>
+  </nav>
+</aside>
+

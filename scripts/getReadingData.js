@@ -1,35 +1,34 @@
 import { existsSync } from "fs";
 
-export function parseReadingLogData() {}
+function makeBook({ book, shownIsbn, dateRead = null }) {
+  const hasCover = existsSync(`.cache/covers/${shownIsbn}.jpg`);
 
-function parseReadingLog(collectionApi) {
-  const { data } = collectionApi.getAll()[0];
+  return {
+    ...book,
+    dateRead,
+    coverUrl: hasCover
+      ? `/covers/${shownIsbn}.jpg`
+      : "/assets/default_cover.png",
+  };
+}
+
+function makeBooklist({ bookList }) {
   const allBooks = [];
   const bucketedByYear = {};
 
-  data["reading-log"].forEach((book) => {
-    if (!book.readings) {
-      console.info("No read data for: ", book);
-      return;
-    }
-
+  bookList.forEach((book) => {
     const { readings, ...bookInfo } = book;
-    readings.forEach((reading) => {
-      const shownIsbn = reading.isbn || bookInfo.isbn;
-      const dateString = reading.date;
-      const hasCover = existsSync(`.cache/covers/${shownIsbn}.jpg`);
 
-      const bookWithDate = {
-        ...bookInfo,
-        dateRead: dateString,
-        coverUrl: hasCover
-          ? `/covers/${shownIsbn}.jpg`
-          : "/assets/default_cover.png",
-        ...reading,
-      };
+    readings.forEach((reading) => {
+      const bookWithDate = makeBook({
+        book: bookInfo,
+        shownIsbn: reading.isbn || bookInfo.isbn,
+        dateRead: reading.date,
+      });
+
       allBooks.push(bookWithDate);
 
-      const year = dateString.split("/")[0];
+      const year = reading.date.split("/")[0];
       if (!bucketedByYear[year]) {
         bucketedByYear[year] = [];
       }
@@ -41,12 +40,12 @@ function parseReadingLog(collectionApi) {
   // Sort each year bucket by dateRead
   Object.keys(bucketedByYear).forEach((year) => {
     bucketedByYear[year].sort(
-      (a, b) => new Date(b.dateRead).getTime() - new Date(a.dateRead).getTime()
+      (a, b) => new Date(b.dateRead).getTime() - new Date(a.dateRead).getTime(),
     );
   });
 
   const sortedYears = Object.keys(bucketedByYear).sort(
-    (a, b) => Number(b) - Number(a)
+    (a, b) => Number(b) - Number(a),
   );
 
   return {
@@ -54,6 +53,19 @@ function parseReadingLog(collectionApi) {
     bucketedByYear,
     sortedYears,
     latestYear: sortedYears[0],
+  };
+}
+
+function parseReadingLog(collectionApi) {
+  const { data } = collectionApi.getAll()[0];
+  const allBooks = [];
+  const bucketedByYear = {};
+
+  return {
+    readBooks: makeBooklist({ bookList: data["reading-log"] }),
+    toReadBooks: data["to-read"].map((book) =>
+      makeBook({ book, shownIsbn: book.isbn }),
+    ),
   };
 }
 

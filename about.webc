@@ -1,7 +1,7 @@
 ---
-layout: "reading-shell.webc"
-currentInformationalPage: "about"
+layout: "header-layout.webc"
 ---
+
 <page-heading heading="About"></page-heading>
 <page-content>
   <div class="informational-page">
@@ -12,3 +12,5 @@ currentInformationalPage: "about"
     <p>Stay tuned! 📻</p>
 </div>
 </page-content>
+
+
