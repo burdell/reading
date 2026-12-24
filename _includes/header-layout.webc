@@ -80,6 +80,7 @@ layout: "base.webc"
     background-color: var(--background-color);
     width: 100%;
     padding-left: 20px;
+    z-index: 1;
   }
 
   .page-heading p::before  {

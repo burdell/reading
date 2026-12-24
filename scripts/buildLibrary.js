@@ -5,77 +5,79 @@ const coverUrl = (isbn) =>
     ? `/covers/${isbn}.jpg`
     : "/assets/default_cover.png";
 
+// dateRead is the reading that matters in this list; null means unread here
+const toBookCard = ({ readings, ...book }, reading) => ({
+  ...book,
+  dateRead: reading?.date ?? null,
+  coverUrl: coverUrl(reading?.isbn || book.isbn),
+});
+
 const isInWindow = (dateString, { from, to }) => {
   const date = new Date(dateString);
   return (!from || date >= new Date(from)) && (!to || date <= new Date(to));
 };
 
+const byNewestRead = (firstBook, secondBook) =>
+  new Date(secondBook.dateRead) - new Date(firstBook.dateRead);
+
+// Read books first (newest to oldest), then unread books by title
+const byQuestOrder = (firstBook, secondBook) => {
+  if (firstBook.dateRead && secondBook.dateRead) {
+    return byNewestRead(firstBook, secondBook);
+  }
+
+  if (firstBook.dateRead || secondBook.dateRead) {
+    return firstBook.dateRead ? -1 : 1;
+  }
+
+  return firstBook.title.localeCompare(secondBook.title);
+};
+
 export function buildLibrary({ readingLog, toRead, quests }) {
   const allReadings = readingLog
-    .flatMap(({ readings, ...book }) =>
-      readings.map((reading) => ({
-        ...book,
-        dateRead: reading.date,
-        coverUrl: coverUrl(reading.isbn || book.isbn),
-      })),
+    .flatMap((book) =>
+      book.readings.map((reading) => toBookCard(book, reading)),
     )
-    .sort(
-      (firstBook, secondBook) =>
-        new Date(secondBook.dateRead) - new Date(firstBook.dateRead),
-    );
+    .sort(byNewestRead);
 
   const bucketedByYear = Object.groupBy(
     allReadings,
     (book) => book.dateRead.split("/")[0],
   );
 
-  const readingsByIsbn = Map.groupBy(allReadings, (b) => String(b.isbn));
+  const sortedYears = Object.keys(bucketedByYear).sort(
+    (firstYear, secondYear) => secondYear - firstYear,
+  );
 
-  const allBooksByIsbn = {
-    ...Object.groupBy(readingLog, (book) => String(book.isbn)),
-    ...Object.groupBy(toRead, (book) => String(book.isbn)),
+  const readingsByIsbn = Map.groupBy(allReadings, (book) => String(book.isbn));
+
+  const booksByIsbn = new Map(
+    [...readingLog, ...toRead].map((book) => [String(book.isbn), book]),
+  );
+
+  const toQuestBook = (rawIsbn, quest) => {
+    const isbn = String(rawIsbn);
+    const book = booksByIsbn.get(isbn);
+
+    if (!book) {
+      throw new Error(`Quest "${quest.title}": ISBN ${isbn} has no book data.`);
+    }
+
+    const match = readingsByIsbn
+      .get(isbn)
+      ?.find((reading) => isInWindow(reading.dateRead, quest));
+
+    return match ?? toBookCard(book);
   };
 
-  const questsWithBooks = quests.map((quest) => {
-    const questBooks = quest.isbnList
-      .map((isbn) => {
-        const [book] = allBooksByIsbn[isbn];
-
-        if (!book) {
-          throw new Error(`ISBN ${isbn} has no book data.`);
-        }
-
-        const readings = readingsByIsbn.get(isbn);
-
-        let isReadForQuest;
-
-        if (!readings) {
-          isReadForQuest = false;
-        } else {
-          isReadForQuest =
-            quest.to || quest.from
-              ? Boolean(readings.find((r) => isInWindow(r.dateRead, quest)))
-              : readings.length > 0;
-        }
-
-        return {
-          ...book,
-          coverUrl: coverUrl(book.isbn),
-          questDate: isReadForQuest ? (match?.dateRead ?? null) : null,
-          isReadForQuest,
-        };
-      })
-      .sort((book) => book.isReadForQuest);
-
-    return {
-      title: quest.title,
-      description: quest.description,
-      url: quest.url,
-      books: questBooks,
-    };
-  });
-
-  const sortedYears = Object.keys(bucketedByYear).sort((a, b) => b - a);
+  const questsWithBooks = quests.map((quest) => ({
+    title: quest.title,
+    description: quest.description,
+    url: quest.url,
+    books: quest.isbnList
+      .map((isbn) => toQuestBook(isbn, quest))
+      .sort(byQuestOrder),
+  }));
 
   return {
     readBooks: {

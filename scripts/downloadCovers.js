@@ -1,35 +1,38 @@
-import fs from "fs/promises";
-import path from "path";
-import { fileURLToPath } from "url";
+import fs from "node:fs/promises";
+import path from "node:path";
 import * as yaml from "js-yaml";
 
 const CACHE_DIR = ".cache/covers";
+const BOOK_FILES = ["content/reading-log.yaml", "content/to-read.yaml"];
+
+async function loadBooks(file) {
+  const content = await fs.readFile(file, "utf8");
+  return yaml.load(content) ?? [];
+}
 
 export async function downloadCovers() {
   await fs.mkdir(CACHE_DIR, { recursive: true });
 
-  const readingLogPath = path.join(process.cwd(), "_data/reading-log.yaml");
-  const content = await fs.readFile(readingLogPath, "utf8");
-  const books = yaml.load(content);
+  const books = (await Promise.all(BOOK_FILES.map(loadBooks))).flat();
 
   const isbns = books
-    .flatMap((book) => {
-      const parentIsbn = book.isbn;
-      const readingIsbns = book.readings?.map((r) => r.isbn) || [];
-      return [parentIsbn, ...readingIsbns];
-    })
-    .filter(Boolean);
+    .flatMap((book) => [
+      book.isbn,
+      ...(book.readings?.map((r) => r.isbn) ?? []),
+    ])
+    .filter(Boolean)
+    .map(String);
 
   const uniqueIsbns = [...new Set(isbns)];
 
   console.log(`Fetching covers for ${uniqueIsbns.length} books...`);
 
-  const results = await Promise.allSettled(
-    uniqueIsbns.map((isbn) => downloadCover(isbn)),
-  );
+  const results = await Promise.allSettled(uniqueIsbns.map(downloadCover));
 
-  const successful = results.filter((r) => r.status === "fulfilled").length;
-  console.log(`✓ Downloaded ${successful}/${uniqueIsbns.length} covers`);
+  const available = results.filter(
+    (r) => r.status === "fulfilled" && r.value,
+  ).length;
+  console.log(`✓ ${available}/${uniqueIsbns.length} covers available`);
 }
 
 async function downloadCover(isbn) {
@@ -61,7 +64,6 @@ async function downloadCover(isbn) {
         console.log(`✓ Downloaded cover for ${isbn}`);
         return coverPath;
       } else {
-        console.log(`✗ No cover found for: ${isbn}`);
         return null;
       }
     } catch (error) {

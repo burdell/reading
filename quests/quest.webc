@@ -9,7 +9,7 @@
   permalink: (data) => `${data.quest.url}.html`,
   eleventyComputed: {
     heading: (data) => data.quest.title,
-    subheading: (data) => `${data.quest.books.filter(book => book.isReadForQuest).length} / ${data.quest.books.filter(book => !book.isReadForQuest).length} books`,
+    subheading: (data) => `${data.quest.books.filter(book => book.dateRead).length} / ${data.quest.books.length} books`,
     description: (data) => data.quest.description,
     books: (data) => data.quest.books
   },
