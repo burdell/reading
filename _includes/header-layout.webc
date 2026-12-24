@@ -5,7 +5,7 @@ layout: "base.webc"
 <style>
   .content {
     margin-top: var(--header-height);
-    margin-left: var(--sidebar-width);
+    /* margin-left: var(--sidebar-width); */
     padding-bottom: 40px;
     flex: 1;
   }
@@ -125,6 +125,10 @@ layout: "base.webc"
     column-gap: 16px;
   }
 
+  .book.not-read {
+    opacity: 0.7;
+  }
+
   .book .title {
     font-size: 1.2rem;
     line-height: 1.5rem;
@@ -148,6 +152,10 @@ layout: "base.webc"
   .book .book-cover {
     max-width: 7rem;
     border-radius: 4px;
+  }
+
+  .not-read .book-cover {
+    filter: grayscale(100%)
   }
 
   .book-list {

@@ -32,6 +32,7 @@ layout: "base.webc"
     <h1 class="title">What Did Nathan Read?</h1>
     <div class="navigation">
       <a class="menu-link" href="/reading-log">Reading log</a>
+      <a class="menu-link" href="/quests">Quests</a>
     </div>
   </div>
 </div>

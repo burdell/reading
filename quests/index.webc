@@ -31,9 +31,11 @@ layout: "base.webc"
   <div>
     <h1 class="title">Quests</h1>
     <div class="navigation">
-      <div @html="collections.questList">
-        
-      </div>
+      <a class="menu-link" 
+        webc:for="quest of library.quests"
+        :href="quest.url"
+        @text="quest.title">
+      </a>
     </div>
   </div>
 </div>

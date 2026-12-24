@@ -1,0 +1,21 @@
+---js
+{
+  layout: "header-layout.webc",
+  pagination: {
+    data: "library.quests",
+    size: 1,
+    alias: "quest",
+  },
+  permalink: (data) => `${data.quest.url}.html`,
+  eleventyComputed: {
+    heading: (data) => data.quest.title,
+    subheading: (data) => `${data.quest.books.filter(book => book.isReadForQuest).length} / ${data.quest.books.filter(book => !book.isReadForQuest).length} books`,
+    description: (data) => data.quest.description,
+    books: (data) => data.quest.books
+  },
+}
+---
+
+<div class="content">
+  <book-list :@heading="heading" :@subheading="subheading" :@books="books"></book-list>
+</div>

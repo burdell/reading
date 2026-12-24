@@ -1,4 +1,5 @@
-- title: Read What I Owen
+- title: Reading What I Own
   description: A quest to read what I own
-  books:
+  from: 2027/01/01
+  isbnList:
     - 9780374521042

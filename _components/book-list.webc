@@ -1,4 +1,8 @@
-<page-heading :heading="heading" :subheading="books.length + ' ' + pluralize(`book`, books.length)"></page-heading>
+<page-heading 
+  webc:if="heading" 
+  :heading="heading" 
+  :subheading="subheading ? subheading : books.length + ' ' + pluralize(`book`, books.length)">
+</page-heading>
 <page-content :books="books">
   <div class="book-list">
     <div webc:for="bookData of books" webc:nokeep>

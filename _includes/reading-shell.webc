@@ -2,6 +2,12 @@
 layout: "header-layout.webc"
 ---
 
+<style>
+  .content {
+    margin-left: var(--sidebar-width);
+  }
+</style>
+
 <sidebar>
   <a 
       @text="sortedYear"

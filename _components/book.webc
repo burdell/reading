@@ -1,8 +1,8 @@
-<div class="book">
+<div class="book" :class="book.dateRead ? '' : 'not-read'">
   <img class="book-cover" :src="book.coverUrl" :alt="`${book.title} cover`" loading="lazy">
   <div>
-    <div class="book-heading">
-      <p class="date" @text="formatDate(book.dateRead)"></p>
+    <div webc:if="book.dateRead || book.rating" class="book-heading">
+      <p webc:if="book.dateRead" class="date" @text="formatDate(book.dateRead)"></p>
       <rating :rating="book.rating"></rating>
     </div>
     <h3 class="title" @text="book.title"></h3>

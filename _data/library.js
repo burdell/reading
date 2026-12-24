@@ -6,10 +6,10 @@ const load = (path) => yaml.load(readFileSync(path, "utf8"));
 
 export default function () {
   const quests = readdirSync("content/quests")
-    .filter((f) => f.endsWith(".yaml"))
-    .map((f) => {
-      const [quest] = load(`content/quests/${f}`);
-      return { ...quest, slug: f.replace(/\.yaml$/, "") };
+    .filter((fileName) => fileName.endsWith(".yaml"))
+    .map((fileName) => {
+      const [quest] = load(`content/quests/${fileName}`);
+      return { ...quest, url: `/quest/${fileName.replace(/\.yaml$/, "")}` };
     });
 
   return buildLibrary({
