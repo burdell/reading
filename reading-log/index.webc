@@ -4,6 +4,6 @@ useLatestYear: true
 ---
 
 <book-list 
-  :@books="collections.readBooks.bucketedByYear[collections.readBooks.latestYear]"
-  :@heading="collections.readBooks.latestYear">
+  :@books="library.readBooks.bucketedByYear[library.readBooks.latestYear]"
+  :@heading="library.readBooks.latestYear">
 </book-list>

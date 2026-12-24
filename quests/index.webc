@@ -1,0 +1,39 @@
+---
+layout: "base.webc"
+---
+
+<style>
+  .title {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    font-family: var(--sans-serif);
+  }
+
+  .landing {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    text-align: center;
+  }
+
+  .menu-link {
+    text-decoration: underline;
+    color: var(--accent-color);
+  }
+
+  .navigation a {
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+</style>
+
+<div class="landing">
+  <div>
+    <h1 class="title">Quests</h1>
+    <div class="navigation">
+      <div @html="collections.questList">
+        
+      </div>
+    </div>
+  </div>
+</div>

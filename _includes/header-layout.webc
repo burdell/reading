@@ -226,5 +226,4 @@ layout: "base.webc"
     </h1>
     <label for="sidebarToggle" class="sidebar-toggle-label">☰</label>
   </header>
-  <div class="layout" @html="this.content">
-  </div>
+  <div class="layout" @html="this.content"></div>      

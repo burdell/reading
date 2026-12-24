@@ -2,7 +2,7 @@
 {
   layout: "reading-shell.webc",
   pagination: { 
-    data: "collections.sortedYears", 
+    data: "library.readBooks.sortedYears", 
     size: 1,
     alias: "year" 
   }, 
@@ -13,4 +13,4 @@
 } 
 ---
 
-<book-list :@books="collections.readBooks.bucketedByYear[year]" :@heading="year"></book-list>
+<book-list :@books="library.readBooks.bucketedByYear[year]" :@heading="year"></book-list>

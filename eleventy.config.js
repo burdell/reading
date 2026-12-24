@@ -3,7 +3,6 @@ import * as yaml from "js-yaml";
 import { DateTime } from "luxon";
 import inflection from "inflection";
 
-import { getReadingData } from "./scripts/getReadingData.js";
 import { downloadCovers } from "./scripts/downloadCovers.js";
 
 export default function (eleventyConfig) {
@@ -19,20 +18,6 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addDataExtension("yaml", (contents) => {
     return yaml.load(contents);
-  });
-
-  eleventyConfig.addCollection("sortedYears", (collectionApi) => {
-    const { readBooks } = getReadingData(collectionApi);
-    const { sortedYears } = readBooks;
-
-    return sortedYears;
-  });
-
-  eleventyConfig.addCollection("readBooks", (collectionApi) => {
-    const { readBooks } = getReadingData(collectionApi);
-    const { allBooks, bucketedByYear, latestYear } = readBooks;
-
-    return { allBooks, bucketedByYear, latestYear };
   });
 
   eleventyConfig.addFilter("formatDate", (dateObj) => {
