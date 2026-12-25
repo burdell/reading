@@ -1,0 +1,36 @@
+<style>
+  .landing {
+    display: grid;
+    place-items: center;
+    min-height: 100vh; /* fallback for older browsers */
+    min-height: 100svh;
+    text-align: center;
+  }
+
+  .landing .title {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    font-family: var(--sans-serif);
+  }
+
+  .landing .menu-link {
+    display: block;
+    margin-bottom: 0.5rem;
+    text-decoration: underline;
+    color: var(--accent-color);
+  }
+</style>
+
+<div class="landing">
+  <div>
+    <h1 class="title" @text="heading"></h1>
+    <nav>
+      <a
+        class="menu-link"
+        webc:for="link of links"
+        :href="link.url"
+        @text="link.title"
+      ></a>
+    </nav>
+  </div>
+</div>

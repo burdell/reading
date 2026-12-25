@@ -1,38 +1,10 @@
 ---
 layout: "base.webc"
+links:
+  - title: Reading log
+    url: /reading-log
+  - title: Quests
+    url: /quests
 ---
 
-<style>
-  .title {
-    font-size: 2rem;
-    margin-bottom: 1.5rem;
-    font-family: var(--sans-serif);
-  }
-
-  .landing {
-    display: grid;
-    place-items: center;
-    min-height: 100vh;
-    text-align: center;
-  }
-
-  .menu-link {
-    text-decoration: underline;
-    color: var(--accent-color);
-  }
-
-  .navigation a {
-    display: block;
-    margin-bottom: 0.5rem;
-  }
-</style>
-
-<div class="landing">
-  <div>
-    <h1 class="title">What Did Nathan Read?</h1>
-    <div class="navigation">
-      <a class="menu-link" href="/reading-log">Reading log</a>
-      <a class="menu-link" href="/quests">Quests</a>
-    </div>
-  </div>
-</div>
+<link-landing heading="What Did Nathan Read?" :@links="links"></link-landing>
