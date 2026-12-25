@@ -3,11 +3,6 @@ layout: "base.webc"
 ---
 
 <style>
-  .content {
-    margin-top: var(--header-height);
-    padding-bottom: 40px;
-  }
-
  header {
     width: 100%;
     background-color: var(--background-color);
@@ -27,12 +22,16 @@ layout: "base.webc"
   header h1 {
     font-size: 1.5rem;
   }
+
+  .layout-content {
+    padding-top: var(--header-height);
+    padding-bottom: 40px;
+  }
 </style>
 
- <header>
+<header>
   <h1>
     <a href="/">What Did Nathan Read?</a>
   </h1>
-  <label for="sidebarToggle" class="sidebar-toggle-label">☰</label>
 </header>
-<div class="layout" @raw="this.content"></div>
+<div class="layout-content" @raw="this.content"></div>

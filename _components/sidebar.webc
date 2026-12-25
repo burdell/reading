@@ -19,13 +19,15 @@
 
   .sidebar-toggle-label {
     display: none;
-    position: absolute;
+    position: fixed;
+    top: 0;
     right: 10px;
-    background-color: var(--background-color);
-    color: var(--text-color);
+    height: var(--header-height);
+    align-items: center;
     padding: 5px 10px;
-    border-radius: 3px;
+    color: var(--text-color);
     cursor: pointer;
+    z-index: 1001; /* above the header, which is 1000 */
   }
 
   @media (max-width: 768px) {
@@ -38,14 +40,16 @@
       transform: translateX(3%);
     }
 
-    .sidebar-toggle-label {
-      display: block;
-      z-index: 15;
+    @media (max-width: 768px) {
+      .sidebar-toggle-label {
+        display: flex;
+      }
     }
   }
 </style>
 
 <input type="checkbox" id="sidebarToggle" class="sidebar-toggle-checkbox">
+<label for="sidebarToggle" class="sidebar-toggle-label" aria-label="Toggle sidebar">☰</label>
 <aside class="sidebar">
   <nav class="sidebar-content">
     <slot></slot>

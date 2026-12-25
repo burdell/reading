@@ -16,7 +16,5 @@
 }
 ---
 
-<div class="content">
-  <book-list :@heading="heading" :@subheading="subheading" :@books="books"></book-list>
-</div>
+<book-list :@heading="heading" :@subheading="subheading" :@books="books"></book-list>
 
