@@ -1,3 +1,68 @@
+<style>
+  .book:not(:last-child) {
+    margin-bottom: 16px;
+  }
+
+  .book {
+    display: flex;
+    flex-direction: row;
+    column-gap: 16px;
+  }
+
+  .book.not-read {
+    opacity: 0.7;
+  }
+
+  .book .title {
+    font-size: 1.2rem;
+    line-height: 1.5rem;
+    margin-bottom: 4px;
+    max-width: 300px;
+  }
+
+  .book .date {
+    color: var(--light-text-color);
+    font-size: 0.9rem;
+  }
+
+  .book .book-heading {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    column-gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .book .book-cover {
+    max-width: 7rem;
+    border-radius: 4px;
+  }
+
+  .not-read .book-cover {
+    filter: grayscale(100%)
+  }
+
+  .rating {
+    display: flex;
+    gap: 4px;
+  }
+
+  .rating span {
+    height: 5px;
+    width: 5px;
+    border-radius: 50%;
+  }
+
+  .rating-1 span:nth-child(-n+1),
+  .rating-2 span:nth-child(-n+2),
+  .rating-3 span:nth-child(-n+3),
+  .rating-4 span:nth-child(-n+4),
+  .rating-5 span:nth-child(-n+5) {
+    background-color: hsl(347, 59%, 75%);
+  }
+
+</style>
+
 <div class="book" :class="book.dateRead ? '' : 'not-read'">
   <img class="book-cover" :src="book.coverUrl" :alt="`${book.title} cover`" loading="lazy">
   <div>

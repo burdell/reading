@@ -1,0 +1,15 @@
+<style>
+    .informational-page {
+    max-width: 800px;
+  }
+
+  .informational-page p {
+    margin-bottom: 16px;
+    font-size: 1.1rem;
+  }
+
+  .informational-page a {
+    text-decoration: underline;
+    color: var(--accent-color);
+  }
+</style>

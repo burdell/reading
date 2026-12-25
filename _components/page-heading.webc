@@ -1,4 +1,33 @@
+<style>
+  .page-heading {
+    position: fixed;
+    top: var(--header-height);
+    left: var(--content-left, 0px);
+    right: 0;
+    height: var(--book-page-heading-height);
+    display: flex;
+    align-items: center;
+    padding-left: 20px;
+    background-color: var(--background-color);
+    z-index: 1;
+  }
+
+  .page-heading p::before {
+    margin-left: 4px;
+    content: ' | ';
+  }
+
+  .page-heading h2 {
+    font-size: 1.6rem;
+    font-family: var(--serif);
+  }
+
+  .page-heading p {
+    color: var(--light-text-color);
+  }
+</style>
+
 <div class="page-heading">
-  <h2 @text="heading"></h3>
+  <h2 @text="heading"></h2>
   <p webc:if="subheading" @text="subheading"></p>
 </div>

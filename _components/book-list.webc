@@ -1,3 +1,18 @@
+<style>
+  .book-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 24px;
+    column-gap: 16px;
+  }
+
+  @media (min-width: 640px) {
+    .book-list {
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    }
+  }
+</style>
+
 <page-heading 
   webc:if="heading" 
   :heading="heading" 

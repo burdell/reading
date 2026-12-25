@@ -37,6 +37,6 @@
   </style>
 
   <body>
-    <div @html="this.content"></div>
+    <div @raw="this.content"></div>
   </body>
 </html>

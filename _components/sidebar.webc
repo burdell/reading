@@ -1,3 +1,50 @@
+
+<style>
+  .sidebar {
+    width: var(--sidebar-width);
+    padding: var(--content-padding);
+    border-right: 1px solid var(--border-color);
+    position: fixed;
+    top: var(--header-height);
+    bottom: 0;
+    overflow-y: auto;
+    text-align: center;
+    transition: transform 0.3s ease-in-out;
+    background-color: var(--background-color);
+  }
+
+  .sidebar-toggle-checkbox {
+    display: none;
+  }
+
+  .sidebar-toggle-label {
+    display: none;
+    position: absolute;
+    right: 10px;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+
+  @media (max-width: 768px) {
+    .sidebar {
+      margin-top: var(--book-page-heading-height);
+      transform: translateX(-100%);
+    }
+
+    .sidebar-toggle-checkbox:checked ~ .sidebar {
+      transform: translateX(3%);
+    }
+
+    .sidebar-toggle-label {
+      display: block;
+      z-index: 15;
+    }
+  }
+</style>
+
 <input type="checkbox" id="sidebarToggle" class="sidebar-toggle-checkbox">
 <aside class="sidebar">
   <nav class="sidebar-content">

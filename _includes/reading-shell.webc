@@ -3,20 +3,41 @@ layout: "header-layout.webc"
 ---
 
 <style>
-  .content {
-    margin-left: var(--sidebar-width);
+  main.content {
+    --content-left: var(--sidebar-width);
+    flex: 1;
+    margin-top: var(--header-height);
+    margin-left: var(--content-left);
+    padding-bottom: 40px;
+  }
+
+  .sidebar a.year {
+    display: block;
+    font-size: 1.3rem;
+  }
+
+  .sidebar a.current {
+    text-decoration: underline;
+    text-decoration-color: var(--accent-color);
+  }
+
+  @media (max-width: 768px) {
+    main.content {
+      --content-left: 0px;
+      padding-bottom: var(--book-page-heading-height);
+    }
   }
 </style>
 
 <sidebar>
   <a 
-      @text="sortedYear"
-      :href="'/reading-log/year/' + sortedYear"
-      webc:for="sortedYear of library.readBooks.sortedYears"
-      @attributes="({ class: 'year ' + `${(useLatestYear ? library.readBooks.latestYear : year) === sortedYear ? 'current' : ''}`  })"
-    ></a>
+    @text="sortedYear"
+    :href="'/reading-log/year/' + sortedYear"
+    webc:for="sortedYear of library.readBooks.sortedYears"
+    @attributes="({ class: 'year ' + `${(useLatestYear ? library.readBooks.latestYear : year) === sortedYear ? 'current' : ''}`  })"
+  ></a>
 </sidebar>
 <main class="content">
-  <div @html="this.content">
+  <div @raw="this.content">
 </main>
   
