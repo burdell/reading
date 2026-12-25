@@ -9,7 +9,7 @@ export default function () {
     .filter((fileName) => fileName.endsWith(".yaml"))
     .map((fileName) => {
       const [quest] = load(`content/quests/${fileName}`);
-      return { ...quest, url: `/quest/${fileName.replace(/\.yaml$/, "")}` };
+      return { ...quest, url: `/quests/${fileName.replace(/\.yaml$/, "")}` };
     });
 
   return buildLibrary({
