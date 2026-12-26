@@ -1,0 +1,5 @@
+---
+layout: "header-layout.webc"
+---
+
+<link-landing heading="Blog" :@links="toLinks(collections.posts)"></link-landing>

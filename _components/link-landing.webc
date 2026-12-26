@@ -1,11 +1,11 @@
 <style>
-  .landing {
-    display: grid;
-    place-items: center;
-    min-height: 100vh; /* fallback for older browsers */
-    min-height: 100svh;
-    text-align: center;
-  }
+.landing {
+  display: grid;
+  place-items: center;
+  min-height: calc(100vh - var(--layout-offset, 0px));
+  min-height: calc(100svh - var(--layout-offset, 0px));
+  text-align: center;
+}
 
   .landing .title {
     font-size: 2rem;

@@ -1,5 +1,5 @@
 ---
-layout: "base.webc"
+layout: "header-layout.webc"
 ---
 
 <link-landing heading="Quests" :@links="library.quests"></link-landing>

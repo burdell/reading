@@ -1,10 +1,5 @@
 ---
 layout: "base.webc"
-links:
-  - title: Reading log
-    url: /reading-log
-  - title: Quests
-    url: /quests
 ---
 
-<link-landing heading="What Did Nathan Read?" :@links="links"></link-landing>
+<link-landing heading="What Did Nathan Read?" :@links="mainNav"></link-landing>

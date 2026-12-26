@@ -39,6 +39,23 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy({ ".cache/covers": "/covers" });
 
+  eleventyConfig.addFilter("formatPostDate", (date) =>
+    DateTime.fromJSDate(date, { zone: "utc" }).toLocaleString(
+      DateTime.DATE_MED,
+    ),
+  );
+
+  eleventyConfig.addFilter("toLinks", (pages = []) =>
+    pages.map((page) => ({ title: page.data.title, url: page.url })).reverse(),
+  );
+
+  eleventyConfig.addFilter(
+    "urlForBook",
+    (pages, isbn) =>
+      pages?.find((p) => p.data.isbn && String(p.data.isbn) === String(isbn))
+        ?.url,
+  );
+
   return {
     dir: {
       input: ".",

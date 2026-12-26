@@ -24,8 +24,22 @@ layout: "base.webc"
   }
 
   .layout-content {
+    --layout-bottom: 40px;
+    --layout-offset: calc(var(--header-height) + var(--layout-bottom));
+
     padding-top: var(--header-height);
-    padding-bottom: 40px;
+    padding-bottom: var(--layout-bottom);
+  }
+
+  .main-nav {
+    display: flex;
+    gap: 16px;
+    margin-left: 24px;
+  }
+
+  .main-nav .current {
+    text-decoration: underline;
+    text-decoration-color: var(--accent-color);
   }
 </style>
 
@@ -33,5 +47,13 @@ layout: "base.webc"
   <h1>
     <a href="/">What Did Nathan Read?</a>
   </h1>
+  <nav class="main-nav">
+    <a
+      webc:for="link of mainNav"
+      :href="link.url"
+      :class="page.url.startsWith(link.url) ? 'current' : ''"
+      @text="link.title"
+    ></a>
+  </nav>
 </header>
 <div class="layout-content" @raw="this.content"></div>
