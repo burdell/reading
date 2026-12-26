@@ -56,7 +56,6 @@ async function downloadCover(isbn) {
       if (response.ok) {
         const buffer = await response.arrayBuffer();
         if (buffer.byteLength < 500) {
-          console.log(`✗ Blank image detected for: ${isbn}`);
           return null;
         }
 
