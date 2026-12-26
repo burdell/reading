@@ -1,26 +1,38 @@
 ---
 layout: "base.webc"
 ---
-
 <style>
- header {
-    width: 100%;
-    background-color: var(--background-color);
-    color: var(--text-color);
-    padding: 20px;
+  header {
     position: fixed;
     top: 0;
     left: 0;
     z-index: 1000;
-    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
-    font-family: var(--sans-serif);
     display: flex;
     align-items: center;
+    gap: 24px;
+    width: 100%;
     height: var(--header-height);
+    padding: 20px;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+    font-family: var(--sans-serif);
   }
 
   header h1 {
     font-size: 1.5rem;
+    white-space: nowrap;
+  }
+
+  .main-nav {
+    display: flex;
+    gap: 16px;
+    white-space: nowrap;
+  }
+
+  .main-nav .current {
+    text-decoration: underline;
+    text-decoration-color: var(--accent-color);
   }
 
   .layout-content {
@@ -31,15 +43,18 @@ layout: "base.webc"
     padding-bottom: var(--layout-bottom);
   }
 
-  .main-nav {
-    display: flex;
-    gap: 16px;
-    margin-left: 24px;
-  }
+  @media (max-width: 768px) {
+    header {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 20px;
+    }
 
-  .main-nav .current {
-    text-decoration: underline;
-    text-decoration-color: var(--accent-color);
+    header h1 {
+      font-size: 1.2rem;
+    }
   }
 </style>
 

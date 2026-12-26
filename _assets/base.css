@@ -60,6 +60,10 @@ table {
 }
 
 @media (max-width: 768px) {
+  :root {
+    --header-height: 80px;
+  }
+
   html {
     font-size: 14px;
   }
