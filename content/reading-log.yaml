@@ -1683,12 +1683,13 @@
   rating: 4
   readings:
     - date: 2022/11/07
-- title: "The Book of the Dun Cow (Chauntecleer the Rooster, #1)"
+- title: "The Book of the Dun Cow"
   author: Walter Wangerin Jr.
   isbn: 9780060574604
   rating: 5
   readings:
     - date: 2022/11/06
+    - date: 2026/12/26
 - title: Stalingrad
   author: Vasily Grossman
   isbn: 9781681373270

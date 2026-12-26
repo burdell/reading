@@ -1,0 +1,66 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+html {
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+input, button, textarea, select {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+button {
+  cursor: pointer; 
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+ :root {
+  --sans-serif:  "Lato", serif;
+  --serif: "Spectral", sans-serif;
+  --header-height: 60px;
+  --sidebar-width: 130px;
+  --book-page-heading-height: 50px;
+  --background-color: hsl(36, 22%, 95%);
+  --accent-color: hsl(222, 71%, 36%);
+  --text-color: hsl(240, 7%, 29%);
+  --border-color: #ccc;
+  --light-text-color:  hsl(240, 4%, 20%);
+  --content-padding: 10px 20px 20px 20px;
+  --content-margin-top: calc(var(--header-height) + var(--book-page-heading-height))
+}
+
+  body {
+  font-family: var(--serif);
+  overflow-x: hidden;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+}

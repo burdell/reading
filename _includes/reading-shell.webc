@@ -30,7 +30,8 @@ layout: "header-layout.webc"
     @text="sortedYear"
     :href="'/reading-log/year/' + sortedYear"
     webc:for="sortedYear of library.readBooks.sortedYears"
-    @attributes="({ class: 'year ' + `${(useLatestYear ? library.readBooks.latestYear : year) === sortedYear ? 'current' : ''}`  })"
+    class="year"
+    :class="(useLatestYear ? library.readBooks.latestYear : year) === sortedYear ? 'current' : ''"
   ></a>
 </sidebar>
 <main class="content">
