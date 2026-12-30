@@ -4,8 +4,7 @@ layout: "header-layout.webc"
 
 <style>
   main.content {
-    --content-left: var(--sidebar-width);
-    margin-left: var(--content-left);
+    margin-left: var(--sidebar-width);
   }
 
   .sidebar a.year {
@@ -19,10 +18,10 @@ layout: "header-layout.webc"
   }
 
   @media (max-width: 768px) {
-      main.content {
-        --content-left: 0px;
-      }
-  }
+    main.content {
+      margin-left: 0;
+    }
+}
 </style>
 
 <sidebar>

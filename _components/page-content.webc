@@ -1,8 +1,7 @@
 <style>
-  .page-content {
-    padding: var(--content-padding);
-    padding-top: 50px;
-  }
+.page-content {
+  padding: var(--content-padding);
+}
 </style>
 
 <div class="page-content">

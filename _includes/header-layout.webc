@@ -2,7 +2,7 @@
 layout: "base.webc"
 ---
 <style>
-  header {
+  header.site-header {
     position: fixed;
     top: 0;
     left: 0;
@@ -19,7 +19,7 @@ layout: "base.webc"
     font-family: var(--sans-serif);
   }
 
-  header h1 {
+  header.site-header h1 {
     font-size: 1.5rem;
     white-space: nowrap;
   }
@@ -44,7 +44,7 @@ layout: "base.webc"
   }
 
   @media (max-width: 768px) {
-    header {
+    header.site-header {
       flex-direction: column;
       align-items: flex-start;
       justify-content: center;
@@ -58,7 +58,7 @@ layout: "base.webc"
   }
 </style>
 
-<header>
+<header class="site-header">
   <h1>
     <a href="/">What Did Nathan Read?</a>
   </h1>
