@@ -1,0 +1,4 @@
+- title: The five-star reread
+  description: Five-star books I've only read once, at least five years ago
+  unreadOrder: list
+  rule: fiveStarReread

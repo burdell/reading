@@ -3762,7 +3762,7 @@
     - date: 2016/03/15
 - title: Bird by Bird
   author: Anne Lamott
-  isbn: 0385480016
+  isbn: "0385480016"
   rating: 5
   readings:
     - date: 2016/03/20
@@ -3842,7 +3842,7 @@
     - date: 2015/03/28
 - title: Absalom, Absalom!
   author: William Faulkner
-  isbn: 0679732187
+  isbn: "0679732187"
   rating: 5
   readings:
     - date: 2015/10/29

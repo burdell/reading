@@ -1,4 +1,5 @@
 import { existsSync } from "node:fs";
+import { questRules } from "./quest-rules.js";
 
 const coverUrl = (isbn) =>
   existsSync(`.cache/covers/${isbn}.jpg`)
@@ -20,20 +21,70 @@ const isInWindow = (dateString, { from, to }) => {
 const byNewestRead = (firstBook, secondBook) =>
   new Date(secondBook.dateRead) - new Date(firstBook.dateRead);
 
-// Read books first (newest to oldest), then unread books by title
-const byQuestOrder = (firstBook, secondBook) => {
-  if (firstBook.dateRead && secondBook.dateRead) {
-    return byNewestRead(firstBook, secondBook);
-  }
-
-  if (firstBook.dateRead || secondBook.dateRead) {
-    return firstBook.dateRead ? -1 : 1;
-  }
-
-  return firstBook.title.localeCompare(secondBook.title);
+const unreadComparators = {
+  title: (firstBook, secondBook) =>
+    firstBook.title.localeCompare(secondBook.title),
+  // sort() is stable, so 0 keeps the order from isbnList
+  list: () => 0,
 };
 
-export function buildLibrary({ readingLog, toRead, quests }) {
+// Read books first (newest to oldest), then unread books in the quest's order
+const byQuestOrder = ({ title, unreadOrder = "title" }) => {
+  const compareUnread = unreadComparators[unreadOrder];
+
+  if (!compareUnread) {
+    throw new Error(`Quest "${title}": unknown unreadOrder "${unreadOrder}".`);
+  }
+
+  return (firstBook, secondBook) => {
+    if (firstBook.dateRead && secondBook.dateRead) {
+      return byNewestRead(firstBook, secondBook);
+    }
+
+    if (firstBook.dateRead || secondBook.dateRead) {
+      return firstBook.dateRead ? -1 : 1;
+    }
+
+    return compareUnread(firstBook, secondBook);
+  };
+};
+
+const byOldestReading = (firstReading, secondReading) =>
+  new Date(firstReading.date) - new Date(secondReading.date);
+
+// Books in first-read order, then unread books in to-read order
+const byFirstRead = (first, second) => {
+  if (first.readings.length && second.readings.length) {
+    return byOldestReading(first.readings[0], second.readings[0]);
+  }
+
+  return second.readings.length - first.readings.length;
+};
+
+const toRuleBooks = (allBooks, { title, rule }, today) => {
+  if (!Object.hasOwn(questRules, rule)) {
+    throw new Error(`Quest "${title}": unknown rule "${rule}".`);
+  }
+
+  const { includes, completedBy } = questRules[rule];
+
+  return allBooks
+    .map((book) => ({
+      book,
+      readings: (book.readings ?? []).toSorted(byOldestReading),
+      today,
+    }))
+    .filter(includes)
+    .sort(byFirstRead)
+    .map((entry) => toBookCard(entry.book, completedBy(entry)));
+};
+
+export function buildLibrary({
+  readingLog,
+  toRead,
+  quests,
+  today = new Date(),
+}) {
   const allReadings = readingLog
     .flatMap((book) =>
       book.readings.map((reading) => toBookCard(book, reading)),
@@ -70,13 +121,16 @@ export function buildLibrary({ readingLog, toRead, quests }) {
     return match ?? toBookCard(book);
   };
 
+  const toQuestBooks = (quest) =>
+    quest.rule
+      ? toRuleBooks([...readingLog, ...toRead], quest, today)
+      : quest.isbnList.map((isbn) => toQuestBook(isbn, quest));
+
   const questsWithBooks = quests.map((quest) => ({
     title: quest.title,
     description: quest.description,
     url: quest.url,
-    books: quest.isbnList
-      .map((isbn) => toQuestBook(isbn, quest))
-      .sort(byQuestOrder),
+    books: toQuestBooks(quest).sort(byQuestOrder(quest)),
   }));
 
   return {
